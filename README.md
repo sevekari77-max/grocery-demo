@@ -1,63 +1,96 @@
-Mini Grocery Ordering System
+Grocery Demo API
 
-This project is a simple ASP.NET Core Web API that allows:
+This project is a simple ASP.NET Core Web API that manages grocery products and customer orders.
 
-viewing available grocery products
+It was built for the demo assignment and follows a layered architecture with Controllers, Services, Repositories, and Models.
 
-placing orders
+The system allows:
 
-automatically reducing stock
+viewing all products
 
-rejecting orders when stock is insufficient
+placing an order
 
-It was built as part of a technical demo task to demonstrate backend architecture, business-logic separation, and clean API design.
+validating stock
 
-Tech Stack
+reducing stock after purchase
 
-ASP.NET Core Web API (.NET 8)
+creating an order record
 
-Entity Framework Core (InMemory provider)
+executing everything inside a single database transaction
+
+⚙️ Tech Stack
+
+.NET 8
+
+ASP.NET Core Web API
+
+Entity Framework Core
+
+SQLite database
 
 Swagger / OpenAPI
 
-Dependency Injection
+GitHub for version control
 
-Repository + Service pattern
+📁 Project Structure
+GroceryApi/
+│
+├── Controllers/
+│   ├── ProductsController.cs
+│   └── OrdersController.cs
+│
+├── Services/
+│   └── OrderService.cs
+│
+├── Repositories/
+│   ├── ProductRepository.cs
+│   └── OrderRepository.cs
+│
+├── Models/
+│   ├── Product.cs
+│   └── Order.cs
+│
+├── Data/
+│   └── AppDbContext.cs
+│
+├── Exceptions/
+│   ├── NotFoundException.cs
+│   └── BadRequestException.cs
+│
+├── Program.cs
+├── GroceryApi.csproj
+└── README.md
 
-Project Structure
-Controllers/
-  ├─ ProductsController.cs
-  └─ OrdersController.cs
+📦 Database Schema
+Product
 
-Services/
-  └─ OrderService.cs
+Id
 
-Repositories/
-  ├─ ProductRepository.cs
-  └─ OrderRepository.cs
+Name
 
-Models/
-  ├─ Product.cs
-  └─ Order.cs
+Price
 
-Data/
-  └─ AppDbContext.cs
+Stock
 
-Exceptions/
-  ├─ NotFoundException.cs
-  └─ BadRequestException.cs
+Order
 
-Program.cs
-GroceryApi.csproj
-README.md
+Id
 
-API Endpoints
+ProductId
 
-Only two endpoints are exposed, as required.
+Quantity
 
-GET /products
+TotalPrice
 
-Returns all available products.
+CreatedAt
+
+🔌 API Endpoints
+
+Only the following two endpoints exist, as required by the assignment.
+
+✅ GET /products
+
+Returns all available grocery products.
 
 Example response:
 
@@ -76,65 +109,70 @@ Example response:
   }
 ]
 
-POST /orders
+✅ POST /orders
 
-Places an order.
+Creates an order and reduces stock.
 
 Request body:
 
 {
-  "productId": 1,
-  "quantity": 2
+  "productId": 2,
+  "quantity": 1
 }
 
 
-Responses:
+Success response:
 
-200 OK – order placed successfully
+{
+  "message": "Order placed successfully"
+}
 
-404 Not Found – product does not exist
 
-400 Bad Request – insufficient stock
+If the product does not exist → 404
+If stock is insufficient → 400
 
-Business Logic Flow
+🧠 Business Logic
 
-All business rules are handled inside the Service layer.
+All order logic lives in the Service layer:
 
-Order process:
+checks product existence
 
-Controller receives request
+validates stock
 
-Service validates product exists
+reduces inventory
 
-Service checks stock
+creates order
 
-Service reduces stock
+saves changes
 
-Order entity is created
+commits the database transaction
 
-Changes are saved
+Controllers only handle HTTP requests and responses.
 
-Errors are thrown as domain exceptions
+Repositories only handle database access.
 
-Global middleware converts them to HTTP responses
+🔁 Transactions
 
-Error Handling
+Orders are executed inside a single database transaction using Entity Framework Core and SQLite.
 
-Custom exceptions are used:
+If anything fails:
 
-NotFoundException
+stock is not changed
 
-BadRequestException
+order is not created
 
-A global exception-handling middleware in Program.cs converts them into proper HTTP responses.
+This guarantees consistency.
 
-Running the Project
+▶️ How To Run
+1️⃣ Clone repository
+git clone https://github.com/YOUR_USERNAME/grocery-demo.git
+cd grocery-demo
 
-From the project root:
+2️⃣ Restore packages
+dotnet restore
 
+3️⃣ Run the API
 dotnet run GroceryApi.csproj
 
-
-Open Swagger:
-
+4️⃣ Open Swagger
 http://localhost:5000/swagger
