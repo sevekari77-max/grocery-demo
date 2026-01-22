@@ -134,3 +134,4 @@ C:\Users\ASUS\Desktop\grocery-demo\obj\Debug\net8.0\refint\GroceryApi.dll
 C:\Users\ASUS\Desktop\grocery-demo\obj\Debug\net8.0\GroceryApi.pdb
 C:\Users\ASUS\Desktop\grocery-demo\obj\Debug\net8.0\GroceryApi.genruntimeconfig.cache
 C:\Users\ASUS\Desktop\grocery-demo\obj\Debug\net8.0\ref\GroceryApi.dll
+C:\Users\ASUS\Desktop\grocery-demo\obj\Debug\net8.0\GroceryApi.sourcelink.json

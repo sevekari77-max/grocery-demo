@@ -23,7 +23,7 @@ public class OrderService
 
     public async Task PlaceOrderAsync(int productId, int quantity)
     {
-        // InMemory provider does NOT support transactions — so we skip them
+        using var transaction = await _context.Database.BeginTransactionAsync();
 
         var product = await _productRepo.GetByIdAsync(productId);
 
@@ -47,5 +47,7 @@ public class OrderService
         await _orderRepo.AddAsync(order);
 
         await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
     }
 }
+
